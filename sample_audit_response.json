@@ -1,0 +1,208 @@
+{
+  "bill_id": "7a44d7a0-867b-4fed-b629-f62b283550b4",
+  "status": "done",
+  "provider": "KE",
+  "is_valid": true,
+  "summary": {
+    "consumer_no": "741852963014",
+    "billing_month": "January 2025",
+    "tariff_category": "B4",
+    "units_consumed": 8450.0,
+    "power_factor": 0.72,
+    "mdi_kw": 185.7,
+    "fuel_adjustment": 13520.0,
+    "total_amount": 182112.0
+  },
+  "extraction": {
+    "fields_extracted": 8,
+    "fields_total": 8,
+    "extraction_rate": 1.0,
+    "ocr_confidence": 1.0,
+    "ocr_engine": "direct_text",
+    "ocr_pages": 1
+  },
+  "audit": {
+    "summary": {
+      "audit_score": 64.0,
+      "risk_level": "high",
+      "finding_counts": {
+        "critical": 0,
+        "high": 2,
+        "medium": 0,
+        "low": 0,
+        "info": 2
+      },
+      "estimated_monthly_saving_pkr": 23789.18,
+      "estimated_annual_saving_pkr": 285470.21,
+      "saving_pct": 13.1,
+      "total_penalty_pkr": 19811.49,
+      "charges_breakdown": {
+        "energy_charges": {
+          "pkr": 101400.0,
+          "pct": 55.7
+        },
+        "demand_charges": {
+          "pkr": 18570.0,
+          "pct": 10.2
+        },
+        "fuel_adjustment": {
+          "pkr": 13520.0,
+          "pct": 7.4
+        },
+        "pf_surcharge": {
+          "pkr": 13182.0,
+          "pct": 7.2
+        },
+        "tv_fee": {
+          "pkr": 35.0,
+          "pct": 0.0
+        },
+        "gst": {
+          "pkr": 26489.0,
+          "pct": 14.5
+        },
+        "income_tax": {
+          "pkr": 8716.0,
+          "pct": 4.8
+        },
+        "fixed_charges": {
+          "pkr": 200.0,
+          "pct": 0.1
+        }
+      },
+      "score_breakdown": {
+        "power_factor": {
+          "deduction": 18,
+          "findings": 1
+        },
+        "maximum_demand": {
+          "deduction": 18,
+          "findings": 1
+        },
+        "fuel_adjustment": {
+          "deduction": 0,
+          "findings": 1
+        },
+        "tariff": {
+          "deduction": 0,
+          "findings": 1
+        }
+      },
+      "engine_ms": 0,
+      "analysis_version": "2.0"
+    },
+    "findings": [
+      {
+        "id": "PF_BELOW_THRESHOLD",
+        "category": "power_factor",
+        "severity": "high",
+        "title": "Power factor 0.720 is below NEPRA minimum 0.85",
+        "description": "KE applies a 13% surcharge on energy charges for each 0.01 below 0.85. Current PF = 0.720 \u2192 surcharge = PKR 13,182/month. Sustained low PF also causes transformer overload and increased distribution losses.",
+        "financial_impact_pkr": 13182.0,
+        "evidence": {
+          "power_factor": 0.72,
+          "threshold": 0.85,
+          "deficit": 0.13,
+          "surcharge_steps": 13,
+          "energy_charges_pkr": 101400.0,
+          "monthly_penalty_pkr": 13182.0
+        }
+      },
+      {
+        "id": "MDI_EXCEEDED_CONTRACT",
+        "category": "maximum_demand",
+        "severity": "high",
+        "title": "MDI 185.7 kW exceeds contracted 150.0 kW by 35.7 kW (24%)",
+        "description": "KE bills the excess 35.7 kW at 1.5\u00d7 the demand rate (PKR 124/kW \u00d7 1.5). Estimated overrun penalty: PKR 6,629/month. Chronic exceedance risks automatic reclassification to a higher tariff.",
+        "financial_impact_pkr": 6629.49,
+        "evidence": {
+          "mdi_kw": 185.7,
+          "contracted_kw": 150.0,
+          "excess_kw": 35.7,
+          "excess_pct": 23.8,
+          "rate_per_kw": 123.8,
+          "penalty_pkr": 6629.49
+        }
+      },
+      {
+        "id": "FAC_NORMAL",
+        "category": "fuel_adjustment",
+        "severity": "info",
+        "title": "Fuel Adjustment Charge PKR 1.60/kWh is within expected range",
+        "description": "FAC of PKR 13,520 (1.60/kWh) is within the NEPRA expected range.",
+        "financial_impact_pkr": 0.0,
+        "evidence": {
+          "fac_per_kwh": 1.6
+        }
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "INSTALL_CAPACITOR_BANK",
+        "priority": 1,
+        "title": "Install 116 kVAR automatic power factor correction bank",
+        "description": "A 116 kVAR APFC panel will raise PF to \u22650.97 and eliminate the PKR 13,182/month surcharge. Estimated capex PKR 464,000 (varies by supplier). Also reduces kVA demand, potentially lowering demand charges.",
+        "monthly_saving_pkr": 13182.0,
+        "annual_saving_pkr": 158184.0,
+        "effort": "medium",
+        "payback_months": 36,
+        "capex_pkr": 464000.0,
+        "category": "power_factor"
+      },
+      {
+        "id": "INCREASE_CONTRACTED_MD",
+        "priority": 1,
+        "title": "Revise contracted MD from 150 kW to 204 kW",
+        "description": "Apply to KE to increase contracted MD by ~10% buffer above peak MDI. This eliminates the 1.5\u00d7 penalty on the 35.7 kW overrun. Simultaneously implement MDI monitoring alerts to schedule high-load equipment outside peak demand windows.",
+        "monthly_saving_pkr": 6629.49,
+        "annual_saving_pkr": 79553.88,
+        "effort": "low",
+        "payback_months": 1,
+        "capex_pkr": 0.0,
+        "category": "maximum_demand"
+      },
+      {
+        "id": "LOAD_SHIFTING_MDI",
+        "priority": 2,
+        "title": "Implement demand management to reduce peak MDI",
+        "description": "Stagger start-up of major motors/HVAC to avoid simultaneous peak demand. Install a demand controller (approx PKR 80,000\u2013150,000) to automatically shed non-critical loads when MDI approaches 150 kW.",
+        "monthly_saving_pkr": 3977.69,
+        "annual_saving_pkr": 47732.33,
+        "effort": "medium",
+        "payback_months": 4,
+        "capex_pkr": 100000.0,
+        "category": "maximum_demand"
+      }
+    ],
+    "detected_penalties": [
+      {
+        "penalty_type": "PF_SURCHARGE",
+        "monthly_pkr": 13182.0,
+        "annual_pkr": 158184.0,
+        "description": "Power factor 0.720 is below NEPRA minimum 0.85",
+        "avoidable": true
+      },
+      {
+        "penalty_type": "MDI_OVERRUN",
+        "monthly_pkr": 6629.49,
+        "annual_pkr": 79553.88,
+        "description": "MDI 185.7 kW exceeds contracted 150.0 kW by 35.7 kW (24%)",
+        "avoidable": true
+      }
+    ],
+    "efficiency_insights": [
+      {
+        "insight_type": "TARIFF_OPPORTUNITY",
+        "title": "EZ (Special Economic Zone) tariff may offer lower rates",
+        "description": "Consumers on B4 tariff with MDI \u2265 100 kW may qualify for the EZ tariff (approx PKR 9/kWh vs current higher rates) if the business is eligible under NEPRA EZ regulations. Consult your industry association or KE's large consumer desk.",
+        "potential_saving_pkr": 0.0
+      }
+    ]
+  },
+  "warnings": [
+    "PF 0.720 is BELOW NEPRA minimum 0.85. Estimated surcharge: PKR 13,182/month. Recommended fix: 116 kVAR capacitor bank.",
+    "MDI 185.7 kW EXCEEDS contracted 150.0 kW by 35.7 kW. KE applies 1.5x demand rate on excess \u2014 penalty applicable."
+  ],
+  "errors": [],
+  "pipeline_ms": 13
+}
